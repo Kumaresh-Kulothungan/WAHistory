@@ -6,6 +6,7 @@
 <p align="center"><strong>Search the WhatsApp previews your Mac has already received.</strong></p>
 <p align="center">
   <a href="https://github.com/Kumaresh-Kulothungan/WAHistory/releases/tag/v2.1.0">📦 Download v2.1.0 preview</a> ·
+  <a href="#homebrew">🍺 Homebrew</a> ·
   <a href="#setup">Setup</a> ·
   <a href="./SECURITY.md">Privacy &amp; security</a> ·
   <a href="./LICENSE">MIT license</a>
@@ -34,6 +35,31 @@ Cleared a notification before you finished reading it? WA History saves incoming
 
 > [!WARNING]
 > **v2.1.0 is a preview.** The installer is ad hoc signed and has not been notarized by Apple. Gatekeeper may block it. Keep macOS protections enabled and use the source build if needed.
+
+<a id="homebrew"></a>
+### 🍺 Install with Homebrew
+
+### Prebuilt installer
+
+```sh
+brew install --cask kumaresh-kulothungan/wahistory/wa-history-installer
+open -a "Install WA History"
+```
+
+Homebrew places the **installer** in Applications. Open it to finish setup. The preview is ad hoc signed. If Gatekeeper blocks it, keep protections enabled and build from source. To update, run `brew upgrade --cask wa-history-installer` and reopen the installer. Removing the cask removes the installer only.
+
+### Build locally with Homebrew
+
+The [Homebrew tap](https://github.com/Kumaresh-Kulothungan/homebrew-wahistory) downloads the verified source ZIP. Setup builds the app on your Mac using Apple Command Line Tools with the macOS 26 SDK or newer.
+
+```sh
+brew install kumaresh-kulothungan/wahistory/wa-history
+wa-history install
+```
+
+Continue with the folder approval in step 2 below. Launch with `wa-history` and check the reader with `wa-history status`. To upgrade, run `brew update`, `brew upgrade wa-history` and then `wa-history update`. For a complete uninstall, run `wa-history uninstall` before `brew uninstall wa-history`. The first command asks before permanently removing the local archive.
+
+### 📦 Install from the release
 
 1. **Choose a build.** Open the [release downloads](https://github.com/Kumaresh-Kulothungan/WAHistory/releases/tag/v2.1.0). For a local build, extract **WAHistory-source.zip**, review the files and open **Install.command**. This requires Apple’s Command Line Tools with the macOS 26 SDK or newer. For the prebuilt preview, extract **WAHistory-macOS.zip** and open **Install WA History**.
 2. **Approve one folder.** Select **Choose folder…** or **Install & choose folder…**. Check that macOS shows `~/Library/Group Containers/group.com.apple.usernoted/db2` and click **Allow and remember**. Leave Full Disk Access off.
