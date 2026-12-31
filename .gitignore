@@ -1,0 +1,15 @@
+.DS_Store
+*.app/
+*.sqlite*
+*.se
+*.pub
+*.pem
+*.key
+*.log
+status.json
+WebApps.txt
+*.zip
+.build/
+dist/
+
+*.bookmark
