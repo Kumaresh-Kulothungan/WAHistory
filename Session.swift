@@ -70,6 +70,8 @@ struct Gate:View {
     @State private var welcomed=FileManager.default.fileExists(atPath:support.appendingPathComponent("welcome-shown").path)
     @State private var info=false
     @State private var coverage=false
+    @State private var updates=false
+    @State private var nextUpdatePoll=Date.distantPast
     @State private var storageError=false
     func start() {
         do {
@@ -122,6 +124,7 @@ struct Gate:View {
                     HStack(spacing:18){
                         Button("Privacy & source code"){info=true}
                         Button("Reduce missed previews"){coverage=true}
+                        Button("Updates…"){updates=true}
                     }.buttonStyle(.link)
                     if status.contains("permission") {
                         Text("The reader needs the db2 folder. We’ll open it for you.").font(.callout)
@@ -143,8 +146,17 @@ struct Gate:View {
         }
         .frame(minWidth:720,minHeight:450)
         .archiveBackground()
+        .sheet(isPresented:$updates){UpdatesPane()}
         .onAppear {check()}
-        .onReceive(tick){_ in session.checkTimeout(); if Date().timeIntervalSince(lastCheck)>5 {check()} }
+        .onReceive(tick){_ in
+            session.checkTimeout()
+            if Date().timeIntervalSince(lastCheck)>5 {check()}
+            if welcomed && NSApp.isActive && Date()>=nextUpdatePoll {
+                nextUpdatePoll=Date().addingTimeInterval(3600)
+                UpdateControls.check(manual:false)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in nextUpdatePoll = .distantPast}
         .onReceive(NotificationCenter.default.publisher(for:NSApplication.willResignActiveNotification)){_ in if session.decryptor != nil {session.lock()} }
         .onReceive(NotificationCenter.default.publisher(for:NSWindow.willMiniaturizeNotification)){_ in session.lock()}
         .onReceive(NotificationCenter.default.publisher(for:NSApplication.willHideNotification)){_ in session.lock()}

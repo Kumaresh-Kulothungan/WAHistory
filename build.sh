@@ -3,6 +3,7 @@ set -eu
 cd "${0:A:h}"
 umask 077
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+source ./UpdatesBuild.sh
 [[ "$UID" != 0 ]] || { echo 'Run as the login user, without sudo.'; exit 1; }
 [[ "$(xcrun --show-sdk-version | cut -d. -f1)" -ge 26 ]] || { echo 'Requires the macOS 26 SDK or later.'; exit 1; }
 stagebase=$(mktemp -d)
@@ -24,8 +25,8 @@ build_app() {
 <key>CFBundleIdentifier</key><string>$id</string>
 <key>CFBundleName</key><string>$name</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>3</string>
-<key>CFBundleShortVersionString</key><string>2.1</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>2.1.0</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><$bg/>
 <key>NSHighResolutionCapable</key><true/>
@@ -35,6 +36,8 @@ EOF
     cp "$stagebase/WebApps.txt" "$stage/Contents/Resources/WebApps.txt"
   fi
   if [[ "$id" == local.wahistory.viewer ]]; then
+    build_updates "$stage" "$stagebase" - "$(uname -m)"
+    unlink "$stagebase/updates-$(uname -m)"
     local src="$stage/Contents/Resources/Source"
     mkdir "$src"
     while IFS= read -r f; do

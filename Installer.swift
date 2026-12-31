@@ -144,7 +144,7 @@ struct Setup:View {
                 }
             }
             Label("The reader starts at login and keeps previews for 30 days by default. You can change both settings. Hidden or short-lived alerts may be missed.",systemImage:"clock.arrow.circlepath")
-            Label("Names and text are encrypted. Unlock with Touch ID or your Mac password. Timestamps remain visible. No cloud sync, tracking or account.",systemImage:"lock.shield")
+            Label("Names and text are encrypted. Unlock with Touch ID or your Mac password. Timestamps remain visible. No cloud sync or tracking. Optional GitHub update checks are off by default.",systemImage:"lock.shield")
             Label(existing ? "Your archive, preferences and saved folder approval stay in place. Check the reader status after the update." : "Choose Allow and remember for the db2 folder. This gives read-only access to the shared notification store. Only WhatsApp previews are saved. Leave Full Disk Access off.",systemImage:"folder")
             Label("Open source. Review or change the code any time. Use only with your own accounts.",systemImage:"chevron.left.forwardslash.chevron.right")
             Divider()

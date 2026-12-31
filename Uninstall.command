@@ -21,8 +21,12 @@ pkill -u "$UID" -f "^$reader/Contents/MacOS/WA History Reader( |$)" 2>/dev/null 
 /usr/bin/tccutil reset SystemPolicyAllFiles "$label" 2>/dev/null || echo 'Remove WA History Reader from Full Disk Access if still listed.'
 rm -f "$HOME/Library/LaunchAgents/$label.plist"
 rm -rf "$viewer" "$reader" "$HOME/Library/Application Support/WA History"
-for id in local.wahistory.viewer local.wahistory.reader; do
+for id in local.wahistory.viewer local.wahistory.reader local.wahistory.updates; do
   defaults delete "$id" 2>/dev/null || true
   rm -rf "$HOME/Library/Caches/$id" "$HOME/Library/Saved Application State/$id.savedState"
 done
+container="$HOME/Library/Containers/local.wahistory.updates"
+if [[ -d "$container" && ! -L "$container" ]]; then
+  rm -r "$container" || echo 'Remove the WA History Updates container in Finder if you want to clear its preferences.'
+fi
 echo 'WA History has been removed. The project source folder contains no message data and can be discarded.'

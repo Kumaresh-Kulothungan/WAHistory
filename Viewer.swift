@@ -19,6 +19,7 @@ struct ViewHistory:View {
     @State private var style=ChatStyle.load()
     @State private var draft=ChatStyle()
     @State private var appearance=false
+    @State private var showUpdates=false
     func showSettings(){
         draft=style
         proposed=days
@@ -135,6 +136,7 @@ struct ViewHistory:View {
                 HStack {
                     Button("View source",action:showSource)
                     Button("Refresh"){load(true)}
+                    Button("Updates…"){showUpdates=true}.sheet(isPresented:$showUpdates){UpdatesPane()}
                     Spacer()
                     Button("Cancel"){settings=false}.keyboardShortcut(.cancelAction)
                     Button("Save"){if proposed<days {confirm=true} else {save()}}.disabled(!(1...3650).contains(proposed)).keyboardShortcut(.defaultAction)
@@ -154,5 +156,6 @@ final class AppDelegate:NSObject,NSApplicationDelegate {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     var body:some Scene {
         Window("WA History",id:"main"){Gate()}.defaultSize(width:935,height:650)
+        .commands {CommandGroup(after:.appInfo){Button("Check for Updates on GitHub…"){UpdateControls.check(manual:true)}}}
     }
 }

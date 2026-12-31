@@ -60,6 +60,12 @@ The selected folder holds notifications from multiple apps. The reader opens the
 
 WA History depends on an undocumented macOS database that may change. It is independent of WhatsApp, Meta and Apple. Read the [security model](SECURITY.md) before installing on a work Mac.
 
+## 🔄 Update alerts
+
+Open **Updates…** on the lock screen or in Settings. Choose **Check GitHub Now** for a one-time check, or enable **Check automatically once a day**. Automatic checks are off by default and run only while the viewer is active. A separate sandboxed helper reads the public GitHub release feed. GitHub sees your IP address. The archive and reader stay offline.
+
+When a newer version is available, choose **View Update**, **Remind Me Later** or **Skip This Version**. Manual checks include skipped versions. Review the GitHub release and run the new installer to keep your local history and settings. WA History never downloads or runs updates silently.
+
 ## ⌨️ Daily use
 
 - Unlock with Touch ID or your Mac password. Search senders or messages. Profiles use notification titles and local initials. Identical titles from the same source may merge. A contact can appear separately under different sources. Contacts and profile pictures are never fetched.
@@ -85,5 +91,7 @@ Copy **Uninstall.command** outside the app, run it and type **DELETE** to remove
 See [SECURITY.md](SECURITY.md) for the privacy model and limitations. The archive lives under `~/Library/Application Support/WA History`. Never share that directory. For development use `./test.sh`, `./TestReader.sh`, `./TestGuard.sh` and `./TestTools.sh`. Run `./TestFolder.sh` for a restricted, cross-process bookmark test. These tests use throwaway data. **Demo.swift** contains fictional conversations for visual testing and is not linked into the viewer. Run `./package.sh` to create an allowlisted ZIP and SHA-256 checksum under dist. Review the ZIP before publishing. Code is licensed under [MIT](LICENSE). See [ARTWORK.md](ARTWORK.md) for wallpaper and color palette licenses.
 
 ### Packaging
+
+For each update, increment the three-part version in `UpdatesBuild.sh`, `build.sh` and `release.sh` together. Publish a GitHub release tagged `vMAJOR.MINOR.PATCH` with the new ZIPs and checksums. Numeric tags on preview releases also trigger alerts. Use a suffix like `-beta.1` to exclude test builds. Publishing a commit by itself does not send an update.
 
 Run `./release.sh` with Apple’s command line tools to build both ZIPs and checksums. It only uses the files listed in Files.txt. Run `./TestInstaller.sh` after packaging to test installation, updates and rollback in a temporary directory with simulated login management. The portable installer creates its own key on each Mac. The default ad hoc signature is for local testing. For public distribution set DEVELOPER_ID to your Developer ID Application identity, then [notarize the final app and staple the ticket](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). Repack and verify the final signature, Gatekeeper assessment and checksum. Review the certificate identity for personal details before publishing. A checksum alone cannot authenticate the publisher.

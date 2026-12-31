@@ -45,3 +45,7 @@ Installer.swift
 release.sh
 CheckRelease.py
 TestInstaller.sh
+Updates.swift
+Updates.entitlements
+UpdatesBuild.sh
+TestUpdates.swift

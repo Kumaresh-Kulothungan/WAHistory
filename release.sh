@@ -2,6 +2,7 @@
 set -eu
 cd "${0:A:h}"
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+source ./UpdatesBuild.sh
 umask 022
 ./package.sh
 stage=$(mktemp -d)
@@ -23,6 +24,7 @@ make_component() {
         ui=true
         opts+=(--entitlements Reader.entitlements)
     elif [[ "$id" == viewer ]]; then
+        build_updates "$dir" "$stage" "$identity" arm64 x86_64
         mkdir "$res/Source"
         while IFS= read -r f; do
             [[ -f "$f" && ! -L "$f" && "$f" != */* ]] || exit 1
@@ -37,8 +39,8 @@ make_component() {
 <key>CFBundleIdentifier</key><string>local.wahistory.$id</string>
 <key>CFBundleName</key><string>$name</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>3</string>
-<key>CFBundleShortVersionString</key><string>2.1</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>2.1.0</string>
 <key>CFBundleIconFile</key><string>AppIcon.icns</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><$ui/>
